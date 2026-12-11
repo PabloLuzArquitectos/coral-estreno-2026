@@ -65,7 +65,7 @@ video{width:100%;height:100%;object-fit:contain;background:#000}
 {
 const TOPIC = "coralfv-edbc1a192a48d668";
 const HASH = "2d287a2bf0976801baab0162e2d5821c28a11704a6acf8ba10843dcfb7e0a713";
-const VIDEO = "video.mp4";
+const VIDEO = "video.mp4?v=5.1";
 const BASE = "https://ntfy.sh/" + TOPIC;
 const $ = id => document.getElementById(id);
 const v = $("v");
@@ -81,7 +81,7 @@ const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", 
 // ---------- Descarga completa del vídeo ----------
 (async () => {
   try {
-    const r = await fetch(VIDEO, { cache: "force-cache" });
+    const r = await fetch(VIDEO, { cache: "no-cache" });
     const total = +r.headers.get("Content-Length") || 0;
     const rd = r.body.getReader(); const parts = []; let got = 0;
     for (;;) {
